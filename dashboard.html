@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inventory Dashboard</title>
+  <style>
+    /* ===== Global ===== */
+    body { 
+      font-family: "Segoe UI", Tahoma, sans-serif; 
+      padding: 20px; 
+      background: linear-gradient(135deg, #fff, #fceef7); 
+      color: #333;
+    }
+
+    h1 { 
+      text-align: center; 
+      color: #e84393; 
+      font-size: 34px; 
+      margin-bottom: 25px; 
+      letter-spacing: 1px;
+      -webkit-text-stroke: 1px white;
+      text-shadow: 1px 1px 0 white, -1px -1px 0 white, 1px -1px 0 white, -1px 1px 0 white;
+    }
+
+    /* ===== Buttons ===== */
+    button { 
+      padding: 8px 14px; 
+      border: none; 
+      border-radius: 8px; 
+      cursor: pointer; 
+      color: white; 
+      font-size: 14px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+    .green { background: #28a745; }
+    .blue { background: #007bff; }
+    .red { background: #dc3545; }
+    .orange { background: #fd7e14; }
+
+    /* ===== Controls Bar ===== */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== Table ===== */
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td { 
+      border: 1px solid #eee; 
+      padding: 10px; 
+      text-align: center; 
+      font-size: 14px;
+    }
+
+    th { 
+      background: #f78fb3; 
+      color: white;
+      font-size: 15px;
+    }
+
+    tr:nth-child(even) td {
+      background: #fdf4f7;
+    }
+
+    /* ===== Action Buttons in Table ===== */
+    td button {
+      font-size: 13px;
+      padding: 6px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📊 Inventory Dashboard</h1>
+
+  <div class="controls">
+    <button class="blue" onclick="addMore()">➕ Add More</button>
+    <button class="green" onclick="returnToMain()">⬅ Return to Main</button>
+    <button class="red" onclick="clearData()">🗑 Clear Dashboard</button>
+  </div>
+
+  <table id="dashboardTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Product Description</th>
+        <th>Stock In</th>
+        <th>Date</th>
+        <th>Product Description</th>
+        <th>Quantity</th>
+        <th>Defect/Returned/Giveaway</th>
+        <th>Balance Stock</th>
+        <th>Date</th>
+        <th>Display</th>
+        <th>Storage</th>
+        <th>Delete</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- External JavaScript -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

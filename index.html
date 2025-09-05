@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Miss Topgrade Inventory Sheet</title>
+  <style>
+    body { 
+      font-family: "Segoe UI", Tahoma, sans-serif; 
+      padding: 20px; 
+      background: linear-gradient(135deg, #fff, #fceef7); 
+      color: #333;
+    }
+
+    h1 { 
+      text-align: center; 
+      color: #e84393; 
+      font-size: 34px; 
+      margin-bottom: 10px; 
+      letter-spacing: 1px;
+    }
+
+    h3 {
+      text-align: center;
+      color: #555;
+      margin: 15px 0;
+    }
+
+    .logout-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .logout-bar span {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    label { font-weight: bold; margin-right: 6px; }
+
+    input, select, button {
+      height: 36px;
+      font-size: 14px;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    input {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #ccc; 
+      text-align: center;
+      font-size: 13px;
+    }
+
+    select {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      background: white;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border: 1px solid #e84393;
+      box-shadow: 0 2px 6px rgba(232,67,147,0.3);
+    }
+
+    button { 
+      padding: 0 14px; 
+      border: none; 
+      cursor: pointer; 
+      color: white; 
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+
+    .green { background: #28a745; }  
+    .blue { background: #007bff; }
+    .purple { background: #6f42c1; } 
+    .red { background: #dc3545; } 
+    .orange { background: #fd7e14; }
+
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td { 
+      border: 1px solid #eee; 
+      padding: 10px; 
+      text-align: center; 
+      font-size: 14px;
+    }
+
+    th { 
+      background: #f78fb3; 
+      color: white;
+      font-size: 15px;
+    }
+
+    tr:nth-child(even) td {
+      background: #fdf4f7;
+    }
+
+    .actions button { 
+      margin: 0 4px; 
+      padding: 0 10px;
+      font-size: 13px;
+      height: 30px;
+    }
+
+    .footer-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌸 Miss Topgrade Inventory Sheet 🌸</h1>
+
+  <!-- Logout bar -->
+  <div class="logout-bar">
+    <span id="welcomeUser"></span>
+    <button class="red" onclick="logout()">🚪 Logout</button>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <label>Category: </label>
+    <select id="categorySelect" onchange="switchCategory(this.value)">
+      <option>Perfumes</option>
+      <option>Watch</option>
+      <option>Bag</option>
+      <option>Abroad Box</option>
+      <option>Dishwashing Liquid</option>
+    </select>
+    <button class="green" onclick="newSheet()">➕ New Sheet</button>
+    <select id="sheetSelect" onchange="switchSheet(this.value)"></select>
+    <button class="blue" onclick="goToDashboard()">📊 Dashboard</button>
+  </div>
+
+  <h3 id="sheetLabel"></h3>
+
+  <table id="inventoryTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Product Description</th>
+        <th>Stock In</th>
+        <th>Date</th>
+        <th>Product Description</th>
+        <th>Quantity</th>
+        <th>Defect/Returned/Giveaway</th>
+        <th>Balance Stock</th>
+        <th>Date</th>
+        <th>Display</th>
+        <th>Storage</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <div class="footer-actions">
+    <button class="purple" onclick="addRow()">➕ Add Row</button>
+  </div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.17.1/firebase-auth.js"></script>
+
+  <!-- Your Inventory Logic -->
+  <script src="script.js"></script>
+
+  <script>
+    // 🔒 Firebase Config (replace with your own from Firebase console)
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const app = firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    // Protect this page
+    auth.onAuthStateChanged(user => {
+      if (!user) {
+        alert("⚠️ Please login first.");
+        window.location.href = "login.html";
+      } else {
+        if (document.getElementById("welcomeUser")) {
+          document.getElementById("welcomeUser").textContent = "👋 Welcome, " + (user.displayName || user.email);
+        }
+      }
+    });
+
+    // Logout
+    function logout() {
+      auth.signOut().then(() => {
+        alert("👋 You have logged out.");
+        window.location.href = "login.html";
+      });
+    }
+  </script>
+</body>
+</html>
